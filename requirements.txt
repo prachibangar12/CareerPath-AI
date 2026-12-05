@@ -1,0 +1,7 @@
+
+Flask
+PyMySQL
+bcrypt
+PyMuPDF
+Werkzeug
+python-dotenv
