@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Opportunities - CareerPath AI</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: white;
+            padding: 20px 6.5%;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            color: #4f46e5;
+            font-size: 30px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .logout-btn {
+            border: 1px solid #4f46e5;
+            color: #4f46e5;
+            background: white;
+            padding: 10px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: #4f46e5;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main-container {
+            width: 87%;
+            max-width: 1400px;
+            margin: 55px auto;
+        }
+
+        .page-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #667085;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        /* JOB CARD */
+
+        .job-card {
+            background: white;
+            border-radius: 22px;
+            padding: 32px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .career-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .match {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4f46e5;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* ROLES */
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .role {
+            display: inline-block;
+            background: #f3f4f6;
+            color: #344054;
+            padding: 10px 16px;
+            border-radius: 12px;
+            margin: 5px 5px 5px 0;
+        }
+
+        /* JOB SEARCH */
+
+        .job-search-section {
+            margin-top: 28px;
+        }
+
+        .job-search-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .job-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .job-btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 11px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .linkedin-btn {
+            background: #0a66c2;
+            color: white;
+        }
+
+        .linkedin-btn:hover {
+            background: #084f96;
+            color: white;
+        }
+
+        .naukri-btn {
+            background: #ffffff;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+        }
+
+        .naukri-btn:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .indeed-btn {
+            background: #2164f3;
+            color: white;
+        }
+
+        .indeed-btn:hover {
+            background: #174dbb;
+            color: white;
+        }
+
+        /* EMPTY */
+
+        .empty-box {
+            background: white;
+            padding: 45px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        /* BACK */
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 10px;
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 700px) {
+
+            .page-title {
+                font-size: 32px;
+            }
+
+            .job-card {
+                padding: 22px;
+            }
+
+            .job-buttons {
+                flex-direction: column;
+            }
+
+            .job-btn {
+                text-align: center;
+            }
+        }
+        .company-logo {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    display: block;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.job-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 12px 20px;
+    border-radius: 11px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+    min-width: 210px;
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="{{ url_for('dashboard') }}" class="brand">
+            CareerPath AI
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="logout-btn">
+            Logout
+        </a>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-container">
+
+        <div class="page-title">
+            💼 Job Opportunities
+        </div>
+
+        <div class="subtitle">
+            Explore job opportunities based on your recommended career paths.
+        </div>
+
+
+        {% if recommendations %}
+
+            {% for recommendation in recommendations %}
+
+            <div class="job-card">
+
+                <!-- CAREER -->
+
+                <div class="career-title">
+                    {{ loop.index }}. {{ recommendation.career }}
+                </div>
+
+                <div class="match">
+                    {{ recommendation.score }}% Skill Match
+                </div>
+
+
+                <!-- JOB ROLES -->
+
+                <div class="section-title">
+                    💼 Related Job Roles
+                </div>
+
+                <div>
+
+                    {% for role in recommendation.job_roles %}
+
+                        <span class="role">
+                            {{ role }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- JOB SEARCH -->
+
+                <div class="job-search-section">
+
+                    <div class="job-search-title">
+                        🔎 Find Jobs For {{ recommendation.career }}
+                    </div>
+
+                    <div class="job-buttons">
+
+                        <!-- LINKEDIN -->
+
+                        <a
+    href="https://www.linkedin.com/jobs/search/?keywords={{ recommendation.career | urlencode }}&location=India"
+    target="_blank"
+    class="job-btn linkedin-btn"
+>
+    <img
+    src="{{ url_for('static', filename='icons/linkedin.svg') }}"
+    class="company-logo"
+    alt="LinkedIn"
+>
+    LinkedIn Jobs
+</a>
+
+
+                        <!-- NAUKRI -->
+
+                        <a
+    href="https://www.naukri.com/{{ recommendation.career | lower | replace(' ', '-') }}-jobs-in-india"
+    target="_blank"
+    class="job-btn naukri-btn"
+>
+    <img
+    src="{{ url_for('static', filename='icons/naukri.svg') }}"
+    class="company-logo"
+    alt="Naukri"
+>
+    Naukri Jobs
+</a>
+
+
+                        <!-- INDEED -->
+<a
+    href="https://in.indeed.com/jobs?q={{ recommendation.career | urlencode }}&l=India"
+    target="_blank"
+    class="job-btn indeed-btn"
+>
+    <img
+    src="{{ url_for('static', filename='icons/indeed.svg') }}"
+    class="company-logo"
+    alt="Indeed"
+>
+    Indeed Jobs
+</a>
+                        
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <!-- NO RECOMMENDATIONS -->
+
+            <div class="empty-box">
+
+                <h3>No career recommendations found</h3>
+
+                <p>
+                    Please upload your resume first to get personalized
+                    career and job opportunities.
+                </p>
+
+                <a
+                    href="{{ url_for('upload_resume') }}"
+                    class="job-btn linkedin-btn"
+                >
+                    Upload Resume
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="back-btn"
+        >
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>
